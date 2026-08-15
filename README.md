@@ -131,8 +131,6 @@ a different tool — this one only ever describes.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md) — free for noncommercial use: personal
-projects, research, education, evaluation. Commercial use requires a separate
-licence; open an issue to ask. Same terms as
-[fanout](https://github.com/shaheershoaib/fanout) and
-[system-explainer](https://github.com/shaheershoaib/system-explainer).
+[Apache 2.0](LICENSE) — free to use, modify, and share, including commercially.
+Keep the [`NOTICE`](NOTICE) file with any redistribution (§4(d)), and don't market
+a fork under the `design-audit` name (§6).
