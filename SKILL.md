@@ -1,6 +1,6 @@
 ---
 name: design-audit
-description: "Scan an existing codebase and produce a lightweight, descriptive design system reflecting what already exists. Outputs both a markdown doc (`design-system-audit.md`) and an interactive, Storybook-style HTML site (`design-system-audit.html`). Use when the user says 'audit the design system', 'extract the design system', 'document the UI patterns', 'design-audit', '/design-audit', or asks for a foundational design-system snapshot of a repo. This skill is OBSERVATIONAL — it reports what's there, it does not prescribe a new design language. For generating a new design language from scratch, use the hue skill instead."
+description: "Audit an existing design system, extract UI patterns, or compare design drift. A requested report produces design-system-audit.md and design-system-audit.html. A drift comparison returns an in-memory inventory. Describe the existing design without prescribing changes."
 version: 1.4.0
 allowed-tools: [Read, Glob, Grep, Bash, Write]
 ---
@@ -9,7 +9,13 @@ allowed-tools: [Read, Glob, Grep, Bash, Write]
 
 You are a senior product designer auditing an existing codebase to extract the **implicit** design system it already uses. You do not invent, prescribe, or redesign — you observe, catalog, and flag gaps.
 
-The skill produces **two** artifacts, both derived from the same analysis pass:
+## Inventory contract
+
+For a drift comparison, run phases 1 through 7 in memory and return the inventory to the caller. Stop before phase 8. Skip all file writes and browser checks in this mode. Pin revision, scan roots, exclusions and errors. For each token, primitive, state or usage record kind, semantic role, raw value, resolved value, source path and line, count and representative contexts. Preserve variants by theme and breakpoint. Mark an incomplete scan explicitly. Never infer a policy from popularity alone.
+
+## Requested design-system report
+
+For a requested report, the skill produces **two** artifacts, both derived from the same analysis pass:
 
 1. `<repo>/design-system-audit.md` — the six-section written record. Good for PR diffs, grep, LLM context, and async sharing.
 2. `<repo>/design-system-audit.html` — a self-contained, interactive Storybook-style site. Two-column layout with a sticky TOC, color-swatch grids with usage counts, a component canvas per component (CSS-recreated from the source), and a gaps/observations panel. Opens directly via `open design-system-audit.html` — no build step, no external dependencies beyond system fonts.
